@@ -1,0 +1,431 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 /* Reset & Base Styles */\
+* \{\
+    margin: 0;\
+    padding: 0;\
+    box-sizing: border-box;\
+\}\
+\
+:root \{\
+    /* Deine Farben */\
+    --moss-green: #82CE5E;\
+    --tea-green: #D1F4C1;\
+    --space-indigo: #242247;\
+    --ghost-white: #EBF0FE;\
+    --full-spectrum-blue: #424FEE;\
+    --periwinkle: #CED9FC;\
+    \
+    /* Spacing */\
+    --spacing-xs: 8px;\
+    --spacing-sm: 16px;\
+    --spacing-md: 24px;\
+    --spacing-lg: 32px;\
+    --spacing-xl: 48px;\
+\}\
+\
+body \{\
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;\
+    background: var(--ghost-white);\
+    color: var(--space-indigo);\
+    line-height: 1.6;\
+    padding-bottom: 100px; /* Space for sticky button */\
+\}\
+\
+.container \{\
+    max-width: 1200px;\
+    margin: 0 auto;\
+    padding: 0 var(--spacing-md);\
+\}\
+\
+/* Header */\
+header \{\
+    background: linear-gradient(135deg, var(--space-indigo) 0%, var(--full-spectrum-blue) 100%);\
+    color: white;\
+    text-align: center;\
+    padding: var(--spacing-lg) var(--spacing-md);\
+\}\
+\
+.logo \{\
+    max-width: 200px;\
+    height: auto;\
+    margin-bottom: var(--spacing-sm);\
+\}\
+\
+header h1 \{\
+    font-size: 2rem;\
+    font-weight: 700;\
+    margin-bottom: var(--spacing-xs);\
+\}\
+\
+.subtitle \{\
+    opacity: 0.9;\
+    font-size: 1rem;\
+\}\
+\
+/* Hero Section */\
+.hero \{\
+    padding: var(--spacing-lg) 0;\
+\}\
+\
+.progress-card \{\
+    background: white;\
+    border-radius: 16px;\
+    padding: var(--spacing-lg);\
+    box-shadow: 0 4px 20px rgba(36, 34, 71, 0.08);\
+    text-align: center;\
+\}\
+\
+.progress-card h2 \{\
+    color: var(--space-indigo);\
+    margin-bottom: var(--spacing-md);\
+    font-size: 1.5rem;\
+\}\
+\
+.big-number \{\
+    font-size: 3rem;\
+    font-weight: 700;\
+    color: var(--full-spectrum-blue);\
+    margin-bottom: var(--spacing-md);\
+\}\
+\
+.progress-bar \{\
+    width: 100%;\
+    height: 24px;\
+    background: var(--ghost-white);\
+    border-radius: 12px;\
+    overflow: hidden;\
+    margin-bottom: var(--spacing-sm);\
+\}\
+\
+.progress-fill \{\
+    height: 100%;\
+    background: linear-gradient(90deg, var(--moss-green) 0%, var(--full-spectrum-blue) 100%);\
+    border-radius: 12px;\
+    transition: width 0.6s ease;\
+    width: 0%;\
+\}\
+\
+.progress-text \{\
+    color: var(--space-indigo);\
+    font-size: 1.2rem;\
+    font-weight: 600;\
+\}\
+\
+/* Tabs */\
+.tabs \{\
+    background: white;\
+    box-shadow: 0 2px 10px rgba(36, 34, 71, 0.05);\
+    position: sticky;\
+    top: 0;\
+    z-index: 100;\
+\}\
+\
+.tabs .container \{\
+    display: flex;\
+    gap: var(--spacing-sm);\
+    padding: var(--spacing-sm);\
+    overflow-x: auto;\
+\}\
+\
+.tab-btn \{\
+    background: transparent;\
+    border: none;\
+    padding: var(--spacing-sm) var(--spacing-md);\
+    font-size: 1rem;\
+    font-weight: 600;\
+    color: var(--space-indigo);\
+    cursor: pointer;\
+    border-radius: 8px;\
+    transition: all 0.3s ease;\
+    white-space: nowrap;\
+\}\
+\
+.tab-btn:hover \{\
+    background: var(--ghost-white);\
+\}\
+\
+.tab-btn.active \{\
+    background: var(--full-spectrum-blue);\
+    color: white;\
+\}\
+\
+/* Tab Content */\
+main \{\
+    padding: var(--spacing-lg) var(--spacing-md);\
+\}\
+\
+.tab-content \{\
+    display: none;\
+\}\
+\
+.tab-content.active \{\
+    display: block;\
+    animation: fadeIn 0.3s ease;\
+\}\
+\
+@keyframes fadeIn \{\
+    from \{ opacity: 0; transform: translateY(10px); \}\
+    to \{ opacity: 1; transform: translateY(0); \}\
+\}\
+\
+/* Info Card */\
+.info-card \{\
+    background: white;\
+    border-radius: 16px;\
+    padding: var(--spacing-lg);\
+    box-shadow: 0 4px 20px rgba(36, 34, 71, 0.08);\
+\}\
+\
+.info-card h2 \{\
+    color: var(--full-spectrum-blue);\
+    margin-bottom: var(--spacing-md);\
+    font-size: 1.8rem;\
+\}\
+\
+.info-card h3 \{\
+    color: var(--space-indigo);\
+    margin-top: var(--spacing-md);\
+    margin-bottom: var(--spacing-sm);\
+    font-size: 1.3rem;\
+\}\
+\
+.info-card ul, .info-card ol \{\
+    margin-left: var(--spacing-md);\
+    margin-bottom: var(--spacing-md);\
+\}\
+\
+.info-card li \{\
+    margin-bottom: var(--spacing-xs);\
+\}\
+\
+/* Leaderboard */\
+.player-card \{\
+    background: white;\
+    border-radius: 12px;\
+    padding: var(--spacing-md);\
+    margin-bottom: var(--spacing-md);\
+    box-shadow: 0 2px 10px rgba(36, 34, 71, 0.06);\
+    display: flex;\
+    align-items: center;\
+    gap: var(--spacing-md);\
+    transition: transform 0.2s ease, box-shadow 0.2s ease;\
+\}\
+\
+.player-card:hover \{\
+    transform: translateY(-2px);\
+    box-shadow: 0 4px 20px rgba(36, 34, 71, 0.12);\
+\}\
+\
+.rank-badge \{\
+    font-size: 1.5rem;\
+    font-weight: 700;\
+    color: var(--full-spectrum-blue);\
+    min-width: 40px;\
+    text-align: center;\
+\}\
+\
+.rank-badge.gold \{ color: #FFD700; \}\
+.rank-badge.silver \{ color: #C0C0C0; \}\
+.rank-badge.bronze \{ color: #CD7F32; \}\
+\
+.player-avatar \{\
+    width: 60px;\
+    height: 60px;\
+    border-radius: 50%;\
+    object-fit: cover;\
+    border: 3px solid var(--moss-green);\
+\}\
+\
+.player-avatar.placeholder \{\
+    background: var(--periwinkle);\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-size: 1.5rem;\
+    font-weight: 700;\
+    color: var(--space-indigo);\
+\}\
+\
+.player-info \{\
+    flex: 1;\
+\}\
+\
+.player-name \{\
+    font-size: 1.2rem;\
+    font-weight: 600;\
+    color: var(--space-indigo);\
+    margin-bottom: var(--spacing-xs);\
+\}\
+\
+.player-stats \{\
+    font-size: 0.9rem;\
+    color: #666;\
+\}\
+\
+.player-progress \{\
+    width: 100%;\
+    margin-top: var(--spacing-xs);\
+\}\
+\
+.mini-progress-bar \{\
+    width: 100%;\
+    height: 8px;\
+    background: var(--ghost-white);\
+    border-radius: 4px;\
+    overflow: hidden;\
+    margin-top: 4px;\
+\}\
+\
+.mini-progress-fill \{\
+    height: 100%;\
+    background: linear-gradient(90deg, var(--moss-green) 0%, var(--full-spectrum-blue) 100%);\
+    border-radius: 4px;\
+    transition: width 0.6s ease;\
+\}\
+\
+/* Activity Feed */\
+.feed-item \{\
+    background: white;\
+    border-radius: 12px;\
+    padding: var(--spacing-md);\
+    margin-bottom: var(--spacing-md);\
+    box-shadow: 0 2px 10px rgba(36, 34, 71, 0.06);\
+\}\
+\
+.feed-header \{\
+    display: flex;\
+    align-items: center;\
+    gap: var(--spacing-sm);\
+    margin-bottom: var(--spacing-sm);\
+\}\
+\
+.feed-avatar \{\
+    width: 40px;\
+    height: 40px;\
+    border-radius: 50%;\
+    object-fit: cover;\
+\}\
+\
+.feed-avatar.placeholder \{\
+    background: var(--periwinkle);\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-weight: 700;\
+    color: var(--space-indigo);\
+\}\
+\
+.feed-info \{\
+    flex: 1;\
+\}\
+\
+.feed-name \{\
+    font-weight: 600;\
+    color: var(--space-indigo);\
+\}\
+\
+.feed-time \{\
+    font-size: 0.85rem;\
+    color: #999;\
+\}\
+\
+.feed-content \{\
+    margin-bottom: var(--spacing-sm);\
+\}\
+\
+.feed-activity \{\
+    color: var(--space-indigo);\
+    font-size: 1rem;\
+\}\
+\
+.activity-badge \{\
+    display: inline-block;\
+    padding: 4px 12px;\
+    border-radius: 16px;\
+    font-size: 0.85rem;\
+    font-weight: 600;\
+    margin-right: var(--spacing-xs);\
+\}\
+\
+.activity-badge.running \{ background: #E3F2FD; color: #1976D2; \}\
+.activity-badge.gym \{ background: #FCE4EC; color: #C2185B; \}\
+.activity-badge.football \{ background: #E8F5E9; color: #388E3C; \}\
+.activity-badge.other \{ background: #FFF3E0; color: #F57C00; \}\
+\
+.feed-image \{\
+    width: 100%;\
+    max-height: 300px;\
+    object-fit: cover;\
+    border-radius: 8px;\
+    margin-top: var(--spacing-sm);\
+\}\
+\
+/* Sticky CTA */\
+.sticky-cta \{\
+    position: fixed;\
+    bottom: 0;\
+    left: 0;\
+    right: 0;\
+    background: white;\
+    padding: var(--spacing-md);\
+    box-shadow: 0 -4px 20px rgba(36, 34, 71, 0.1);\
+    z-index: 1000;\
+\}\
+\
+.cta-button \{\
+    display: block;\
+    width: 100%;\
+    max-width: 400px;\
+    margin: 0 auto;\
+    background: linear-gradient(135deg, var(--moss-green) 0%, var(--full-spectrum-blue) 100%);\
+    color: white;\
+    text-align: center;\
+    padding: var(--spacing-md);\
+    border-radius: 12px;\
+    text-decoration: none;\
+    font-weight: 700;\
+    font-size: 1.1rem;\
+    transition: transform 0.2s ease, box-shadow 0.2s ease;\
+\}\
+\
+.cta-button:hover \{\
+    transform: translateY(-2px);\
+    box-shadow: 0 6px 20px rgba(66, 79, 238, 0.3);\
+\}\
+\
+/* Loading State */\
+.loading \{\
+    text-align: center;\
+    padding: var(--spacing-xl);\
+    color: #999;\
+\}\
+\
+/* Responsive */\
+@media (max-width: 768px) \{\
+    .logo \{\
+        max-width: 150px;\
+    \}\
+    \
+    header h1 \{\
+        font-size: 1.5rem;\
+    \}\
+    \
+    .big-number \{\
+        font-size: 2rem;\
+    \}\
+    \
+    .player-card \{\
+        flex-direction: column;\
+        text-align: center;\
+    \}\
+    \
+    .rank-badge \{\
+        font-size: 2rem;\
+    \}\
+\}}
